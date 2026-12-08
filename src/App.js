@@ -12,6 +12,7 @@ function App() {
       <About data={main} />
       <Resume data={main.resume} />
       <Portfolio data={main.portfolio} />
+      {/* <Contact data={main} /> */}
     </div>
   );
 }

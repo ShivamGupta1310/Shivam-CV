@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 class Footer extends Component {
   render() {
@@ -18,7 +18,7 @@ class Footer extends Component {
     return (
       <footer>
         <div className="row">
-          <Fade bottom>
+          <Reveal from="bottom">
             <div className="twelve columns">
               <ul className="social-links">{networks}</ul>
 
@@ -32,7 +32,7 @@ class Footer extends Component {
                 </li>
               </ul>
             </div>
-          </Fade>
+          </Reveal>
 
           {/* <div id="go-top">
             <a className="smoothscroll" title="Back to Top" href="#home">

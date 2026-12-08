@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 const Header = ({ data }) => {
+  const [isScrolled, setIsScrolled] = useState(false);
   // Typing effect states
   const content =
     data?.description || "I want to display this text word by word";
@@ -31,16 +32,25 @@ const Header = ({ data }) => {
     }
   }, [charIndex, wordIndex, words, currentWord]);
 
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   if (!data) return null; // ✅ moved AFTER hooks
 
   const { github, name } = data;
-  console.log("displayText", displayText,displayText.length, "currentWord", currentWord,currentWord.length);
-
   return (
-    <header id="home" style={{ backgroundColor: "#000" }}>
+    <header id="home" className={`hero ${isScrolled ? "hero-scrolled" : ""}`}>
       {/* <ParticlesBg type="custom" config={config} bg={true} /> */}
 
-      <nav id="nav-wrap">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-orb hero-orb-one" aria-hidden="true" />
+      <div className="hero-orb hero-orb-two" aria-hidden="true" />
+
+      <nav id="nav-wrap" className="site-nav">
         <a className="mobile-btn" href="#nav-wrap" title="Show navigation">
           Show navigation
         </a>
@@ -48,7 +58,7 @@ const Header = ({ data }) => {
           Hide navigation
         </a>
 
-        <ul id="nav" className="nav" style={{ justifyContent: "center", backgroundColor: "#000" }}>
+        <ul id="nav" className="nav">
           <li className="current">
             <a className="smoothscroll" href="#home">
               Home
@@ -74,18 +84,19 @@ const Header = ({ data }) => {
 
       <div className="row banner">
         <div className="banner-text">
-          <Fade bottom>
+          <p className="hero-eyebrow"><span className="status-dot" /> Available for new opportunities</p>
+          <Reveal from="bottom">
             <h1 className="responsive-headline">{name}</h1>
-          </Fade>
-          <Fade bottom duration={1200}>
+          </Reveal>
+          <Reveal from="bottom" duration={1200}>
             <h3>
               {displayText}
               {currentWord}
               <span className="cursor">{ currentWord.length !== 0 && `|`}</span>
             </h3>
-          </Fade>
+          </Reveal>
           <hr />
-          <Fade bottom duration={2000}>
+          <Reveal from="bottom" duration={2000}>
             <ul className="social">
               <a
                 href="#portfolio"
@@ -97,7 +108,8 @@ const Header = ({ data }) => {
                 <i className="fa fa-github"></i>Github
               </a>
             </ul>
-          </Fade>
+          </Reveal>
+          <div className="hero-scroll-hint">Scroll to explore <span>↓</span></div>
         </div>
       </div>
 

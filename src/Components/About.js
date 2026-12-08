@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 import file from "../assets/file/Shivam_Gupta_CV.pdf";
 
 class About extends Component {
@@ -28,20 +28,27 @@ class About extends Component {
 
     return (
       <section id="about">
-        <Fade duration={1000}>
+        <Reveal duration={1000}>
           <div className="row p-5">
             <div className="col-lg-4 mb-lg-0 d-flex  justify-content-center">
-              <img
+              <div className="profile-frame">
+                <span className="profile-ring" aria-hidden="true" />
+                <img
                 className="profile-pic"
                 style={{objectFit:"cover"}}
                 src={ this.props.data.profilepic}
                 alt="Nordic Giant Profile Pic"
-              />
+                />
+              </div>
             </div>
             <div className="col-lg-6 text-left">
-              <h2>About Me</h2>
+              <p className="section-kicker">A little about me</p>
+              <h2>Building products people enjoy using.</h2>
 
               <p>{bio}</p>
+              <div className="about-tags" aria-label="Areas of expertise">
+                <span>React Native</span><span>React.js</span><span>Product thinking</span><span>Mentorship</span>
+              </div>
               <div className="row">
                 <div className="col-lg-6 mb-lg-0">
                   <h2>Contact Details</h2>
@@ -78,15 +85,15 @@ class About extends Component {
                 </div>
                 <div className="col-lg-6 mb-lg-0 d-flex justify-content-start justify-content-lg-end">
                   <p>
-                    <a onClick={resumeDownload} className="button">
+                    <button type="button" onClick={resumeDownload} className="button download-button">
                       <i className="fa fa-download"></i>Download Resume
-                    </a>
+                    </button>
                   </p>
                 </div>
               </div>
             </div>
           </div>
-        </Fade>
+        </Reveal>
       </section>
     );
   }
